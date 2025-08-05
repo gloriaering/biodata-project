@@ -1,0 +1,29 @@
+const express = require('express');
+const router = express.Router();
+const Biodata = require('../models/Biodata');
+
+// GET semua biodata
+router.get('/', async (req, res) => {
+  try {
+    const data = await Biodata.find();
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// POST biodata baru
+router.post('/', async (req, res) => {
+  const { nama, instagram, foto } = req.body;
+
+  const newBiodata = new Biodata({ nama, instagram, foto });
+
+  try {
+    const saved = await newBiodata.save();
+    res.status(201).json(saved);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
+module.exports = router;
